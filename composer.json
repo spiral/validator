@@ -26,8 +26,11 @@
     },
     "require-dev": {
         "infection/infection": "0.27.11 - 0.35",
+        "llm/skills": "^1.23",
         "phpunit/phpunit": "^10.5",
+        "roxblnfk/unpoly": "^1.8",
         "spiral/code-style": "^2.2",
+        "spiral/dumper": "^3.3",
         "spiral/hmvc": "^3.1",
         "spiral/testing": "^2.0",
         "vimeo/psalm": "^5.26 | ^6.0 | ^7.0"
@@ -55,7 +58,8 @@
         "sort-packages": true,
         "allow-plugins": {
             "spiral/composer-publish-plugin": true,
-            "infection/extension-installer": true
+            "infection/extension-installer": true,
+            "llm/skills": true
         }
     },
     "minimum-stability": "dev",
