@@ -14,6 +14,7 @@ interface ParserInterface
      *
      * Method must return unique rule id as key.
      *
+     * @return \Generator<string|null, mixed, mixed, void>
      * @throws ParserException
      */
     public function split(mixed $rules): \Generator;

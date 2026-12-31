@@ -18,16 +18,19 @@ final class CheckerRule extends AbstractRule
         private readonly ?string $message = null,
     ) {}
 
+    #[\Override]
     public function ignoreEmpty(mixed $value): bool
     {
         return $this->checker->ignoreEmpty($this->method, $value, $this->args);
     }
 
+    #[\Override]
     public function validate(ValidatorInterface $v, string $field, mixed $value): bool
     {
         return $this->checker->check($v, $this->method, $field, $value, $this->args);
     }
 
+    #[\Override]
     public function getMessage(string $field, mixed $value): string
     {
         if (!empty($this->message)) {

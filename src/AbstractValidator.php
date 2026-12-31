@@ -18,6 +18,7 @@ abstract class AbstractValidator implements ValidatorInterface
         private RulesInterface $provider,
     ) {}
 
+    #[\Override]
     public function withContext(mixed $context): ValidatorInterface
     {
         $validator = clone $this;
@@ -26,16 +27,19 @@ abstract class AbstractValidator implements ValidatorInterface
         return $validator;
     }
 
+    #[\Override]
     public function getContext(): mixed
     {
         return $this->context;
     }
 
+    #[\Override]
     public function isValid(): bool
     {
         return $this->getErrors() === [];
     }
 
+    #[\Override]
     public function getErrors(): array
     {
         $this->validate();

@@ -17,6 +17,9 @@ interface RuleInterface
      */
     public function ignoreEmpty(mixed $value): bool;
 
+    /**
+     * @param \SplObjectStorage<ConditionInterface, array|null>|null $conditions Conditions with their options.
+     */
     public function withConditions(?\SplObjectStorage $conditions = null): RuleInterface;
 
     public function hasConditions(): bool;

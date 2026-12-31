@@ -6,8 +6,13 @@ namespace Spiral\Validator;
 
 abstract class AbstractRule implements RuleInterface
 {
+    /** @var \SplObjectStorage<ConditionInterface, array|null>|array|null */
     private array|\SplObjectStorage|null $conditions = null;
 
+    /**
+     * @param \SplObjectStorage<ConditionInterface, array|null>|null $conditions
+     */
+    #[\Override]
     public function withConditions(?\SplObjectStorage $conditions = null): RuleInterface
     {
         $rule = clone $this;
@@ -16,11 +21,13 @@ abstract class AbstractRule implements RuleInterface
         return $rule;
     }
 
+    #[\Override]
     public function hasConditions(): bool
     {
         return !empty($this->conditions);
     }
 
+    #[\Override]
     public function getConditions(): \Generator
     {
         if (empty($this->conditions)) {
