@@ -1,4 +1,10 @@
-/.idea
-/vendor
-/runtime
-composer.lock
+/.*/
+!/.github/
+!/.idea/
+/.idea/*
+!/.idea/icon.svg
+/runtime/
+/vendor/
+/.env
+*.log
+/composer.lock
