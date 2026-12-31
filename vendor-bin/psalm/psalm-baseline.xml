@@ -279,12 +279,6 @@
     </MixedArrayAccess>
   </file>
   <file src="src/RuleParser.php">
-    <FalsableReturnStatement>
-      <code><![CDATA[\json_encode($rule)]]></code>
-    </FalsableReturnStatement>
-    <InvalidFalsableReturnType>
-      <code><![CDATA[string]]></code>
-    </InvalidFalsableReturnType>
     <MixedArrayAccess>
       <code><![CDATA[$chunk[$index]]]></code>
     </MixedArrayAccess>
