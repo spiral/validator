@@ -113,6 +113,7 @@ final class RuleParser implements ParserInterface
 
     protected function getID(mixed $rule): string
     {
-        return \json_encode($rule);
+        // json_encode() fails on INF, NAN and invalid UTF-8, which serialize() keeps apart.
+        return \json_encode($rule) ?: \serialize($rule);
     }
 }
