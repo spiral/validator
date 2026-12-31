@@ -36,7 +36,7 @@ final class DatetimeChecker extends AbstractChecker
     public function __construct(
         private \Closure|\DateTimeInterface|string|int|null $now = null,
     ) {
-        $this->threshold = new DatetimeChecker\ThresholdChecker();
+        $this->threshold = new ThresholdChecker();
     }
 
     /**

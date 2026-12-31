@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Spiral\Validator;
 
-use Spiral\Validation\ValidatorInterface;
 use Spiral\Validation\Exception\ValidationException;
+use Spiral\Validation\ValidatorInterface;
 
 abstract class AbstractValidator implements ValidatorInterface
 {
@@ -18,6 +18,7 @@ abstract class AbstractValidator implements ValidatorInterface
         private RulesInterface $provider,
     ) {}
 
+    #[\Override]
     public function withContext(mixed $context): ValidatorInterface
     {
         $validator = clone $this;
@@ -26,16 +27,19 @@ abstract class AbstractValidator implements ValidatorInterface
         return $validator;
     }
 
+    #[\Override]
     public function getContext(): mixed
     {
         return $this->context;
     }
 
+    #[\Override]
     public function isValid(): bool
     {
         return $this->getErrors() === [];
     }
 
+    #[\Override]
     public function getErrors(): array
     {
         $this->validate();

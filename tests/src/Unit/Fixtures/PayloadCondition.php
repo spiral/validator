@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Unit\Fixtures;
 
-use Spiral\Validator\AbstractCondition;
 use Spiral\Validation\ValidatorInterface;
+use Spiral\Validator\AbstractCondition;
 
 class PayloadCondition extends AbstractCondition
 {

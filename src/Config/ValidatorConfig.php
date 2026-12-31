@@ -35,7 +35,7 @@ final class ValidatorConfig extends InjectableConfig
     }
 
     /**
-     *
+     * @return Autowire<object>
      * @throws ValidationException
      */
     public function getChecker(string $name): Autowire
@@ -57,6 +57,10 @@ final class ValidatorConfig extends InjectableConfig
         return isset($this->config['conditions'][$name]);
     }
 
+    /**
+     * @return Autowire<object>
+     * @throws ValidationException
+     */
     public function getCondition(string $name): Autowire
     {
         if (!$this->hasCondition($name)) {
@@ -86,6 +90,9 @@ final class ValidatorConfig extends InjectableConfig
         return $function;
     }
 
+    /**
+     * @return Autowire<object>|null
+     */
     private function wire(string $section, string $name): ?Autowire
     {
         if (\is_string($this->config[$section][$name])) {

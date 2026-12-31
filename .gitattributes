@@ -1,4 +1,28 @@
-/.*                    export-ignore
-/*.xml                 export-ignore
-/*.json5               export-ignore
-/tests                 export-ignore
+# Line-ending normalization for text files.
+* text=auto
+
+# PHP-aware hunk headers in `git diff`.
+*.php diff=php
+
+# Binary files keep their bytes.
+*.gif binary
+*.jpg binary
+*.png binary
+
+# List-like manifests: concurrent additions to the same list merge instead of conflicting.
+/composer.json merge=union
+
+# Default: nothing goes into the dist archive. Re-include only what the installed package needs.
+* export-ignore
+
+# Manifest and top-level documentation.
+/composer.json   -export-ignore
+/LICENSE         -export-ignore
+/README.md       -export-ignore
+/CHANGELOG.md    -export-ignore
+
+# Autoloaded source code and runtime resources.
+/src             -export-ignore
+/src/**          -export-ignore
+/locale          -export-ignore
+/locale/**       -export-ignore

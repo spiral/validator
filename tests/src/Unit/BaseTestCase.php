@@ -6,6 +6,7 @@ namespace Spiral\Validator\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
 use Spiral\Core\Container;
+use Spiral\Validation\ValidationInterface;
 use Spiral\Validator\Checker\AddressChecker;
 use Spiral\Validator\Checker\FileChecker;
 use Spiral\Validator\Checker\ImageChecker;
@@ -15,7 +16,6 @@ use Spiral\Validator\Config\ValidatorConfig;
 use Spiral\Validator\ParserInterface;
 use Spiral\Validator\RuleParser;
 use Spiral\Validator\RulesInterface;
-use Spiral\Validation\ValidationInterface;
 use Spiral\Validator\RulesProvider;
 use Spiral\Validator\Validation;
 

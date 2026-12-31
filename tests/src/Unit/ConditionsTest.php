@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Spiral\Validator\Tests\Unit;
 
 use Spiral\Core\Exception\Container\NotFoundException;
-use Spiral\Validator\Tests\Unit\Fixtures\PayloadCondition;
-use Spiral\Validator\Tests\Unit\Fixtures\TestCondition;
 use Spiral\Validator\Checker\AddressChecker;
 use Spiral\Validator\Checker\FileChecker;
 use Spiral\Validator\Checker\ImageChecker;
@@ -14,6 +12,8 @@ use Spiral\Validator\Checker\StringChecker;
 use Spiral\Validator\Checker\TypeChecker;
 use Spiral\Validator\Condition;
 use Spiral\Validator\RulesInterface;
+use Spiral\Validator\Tests\Unit\Fixtures\PayloadCondition;
+use Spiral\Validator\Tests\Unit\Fixtures\TestCondition;
 
 final class ConditionsTest extends BaseTestCase
 {
