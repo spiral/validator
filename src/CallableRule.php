@@ -32,11 +32,13 @@ final class CallableRule extends AbstractRule
     /**
      * Attention: callable conditions are required for non empty values only.
      */
+    #[\Override]
     public function ignoreEmpty(mixed $value): bool
     {
         return empty($value);
     }
 
+    #[\Override]
     public function validate(ValidatorInterface $v, string $field, mixed $value): bool
     {
         $args = $this->args;
@@ -45,6 +47,7 @@ final class CallableRule extends AbstractRule
         return \call_user_func_array($this->check, $args);
     }
 
+    #[\Override]
     public function getMessage(string $field, mixed $value): string
     {
         if (!empty($this->message)) {

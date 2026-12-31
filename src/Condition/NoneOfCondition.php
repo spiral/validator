@@ -13,6 +13,7 @@ class NoneOfCondition extends AbstractCondition
         private Compositor $compositor,
     ) {}
 
+    #[\Override]
     public function isMet(ValidatorInterface $validator, string $field, mixed $value): bool
     {
         foreach ($this->compositor->makeConditions($field, $this->options) as $condition) {

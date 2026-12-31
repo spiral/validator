@@ -2,11 +2,21 @@
     "name": "spiral/validator",
     "type": "library",
     "description": "Nested validation, Checkers, Conditional Validation",
-    "license": "MIT",
+    "keywords": [
+        "spiral",
+        "spiral-framework",
+        "validation",
+        "validator",
+        "checker",
+        "conditional-validation"
+    ],
     "homepage": "https://spiral.dev",
+    "license": "MIT",
     "support": {
         "issues": "https://github.com/spiral/validator/issues",
-        "source": "https://github.com/spiral/validator"
+        "source": "https://github.com/spiral/validator",
+        "docs": "https://spiral.dev/docs/validation-spiral",
+        "chat": "https://discord.gg/spiralphp"
     },
     "funding": [
         {
@@ -16,6 +26,7 @@
     ],
     "require": {
         "php": ">=8.1",
+        "ext-filter": "*",
         "ext-json": "*",
         "spiral/core": "^3.6",
         "spiral/files": "^3.1",
@@ -25,14 +36,13 @@
         "spiral/validation": "^3.1"
     },
     "require-dev": {
+        "bamarni/composer-bin-plugin": "^1.8",
         "infection/infection": "0.27.11 - 0.35",
         "llm/skills": "^1.23",
         "phpunit/phpunit": "^10.5",
         "roxblnfk/unpoly": "^1.8",
-        "spiral/code-style": "^2.2",
         "spiral/hmvc": "^3.1",
-        "spiral/testing": "^2.0",
-        "vimeo/psalm": "^5.26 | ^6.0 | ^7.0"
+        "spiral/testing": "^2.0"
     },
     "autoload": {
         "psr-4": {
@@ -46,19 +56,28 @@
         }
     },
     "scripts": {
-        "cs:diff": "php-cs-fixer fix --dry-run -v --diff --show-progress dots",
-        "cs:fix": "php-cs-fixer fix -v",
+        "cs:diff": "php-cs-fixer fix --dry-run -v --diff --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
+        "cs:fix": "php-cs-fixer fix -v --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
         "infect": "infection",
-        "psalm": "psalm",
-        "psalm:baseline": "psalm --set-baseline=psalm-baseline.xml",
+        "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
+        "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
+        "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
         "tests": "phpunit"
     },
     "config": {
         "sort-packages": true,
         "allow-plugins": {
-            "spiral/composer-publish-plugin": true,
+            "bamarni/composer-bin-plugin": true,
             "infection/extension-installer": true,
-            "llm/skills": true
+            "llm/skills": true,
+            "spiral/composer-publish-plugin": true
+        }
+    },
+    "extra": {
+        "bamarni-bin": {
+            "bin-links": true,
+            "forward-command": false,
+            "target-directory": "vendor-bin"
         }
     },
     "minimum-stability": "dev",

@@ -22,6 +22,7 @@ abstract class AbstractChecker implements CheckerInterface
 
     private ValidatorInterface $validator;
 
+    #[\Override]
     public function ignoreEmpty(string $method, mixed $value, array $args): bool
     {
         if (!empty($value)) {
@@ -31,6 +32,7 @@ abstract class AbstractChecker implements CheckerInterface
         return !\in_array($method, static::ALLOW_EMPTY_VALUES, true);
     }
 
+    #[\Override]
     public function check(
         ValidatorInterface $v,
         string $method,
@@ -48,6 +50,7 @@ abstract class AbstractChecker implements CheckerInterface
         }
     }
 
+    #[\Override]
     public function getMessage(string $method, string $field, mixed $value, array $arguments = []): string
     {
         $messages = static::MESSAGES;

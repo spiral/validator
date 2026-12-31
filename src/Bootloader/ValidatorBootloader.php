@@ -11,8 +11,8 @@ use Spiral\Tokenizer\Bootloader\TokenizerBootloader;
 use Spiral\Validation\Bootloader\ValidationBootloader;
 use Spiral\Validation\ValidationInterface;
 use Spiral\Validation\ValidationProvider;
-use Spiral\Validator\Condition;
 use Spiral\Validator\Checker;
+use Spiral\Validator\Condition;
 use Spiral\Validator\Config\ValidatorConfig;
 use Spiral\Validator\FilterDefinition;
 use Spiral\Validator\RulesInterface;
@@ -28,6 +28,9 @@ final class ValidatorBootloader extends Bootloader
         RulesInterface::class => RulesProvider::class,
     ];
 
+    /**
+     * @param ConfiguratorInterface<ValidatorConfig> $config
+     */
     public function __construct(
         private readonly ConfiguratorInterface $config,
     ) {}

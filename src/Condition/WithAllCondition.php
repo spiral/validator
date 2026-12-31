@@ -12,6 +12,7 @@ use Spiral\Validator\AbstractCondition;
  */
 final class WithAllCondition extends AbstractCondition
 {
+    #[\Override]
     public function isMet(ValidatorInterface $validator, string $field, mixed $value): bool
     {
         foreach ($this->options as $option) {

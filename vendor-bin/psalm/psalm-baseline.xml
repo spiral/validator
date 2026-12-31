@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="5.26.1@d747f6500b38ac4f7dfc5edbcae6e4b637d7add0">
+<files psalm-version="7.60.0@57fc321ab4ec379d9d70e04b6c1f090b0d508a09">
   <file src="src/AbstractChecker.php">
     <MixedArgument>
       <code><![CDATA[static::ALLOW_EMPTY_VALUES]]></code>
@@ -12,9 +12,6 @@
     <MixedAssignment>
       <code><![CDATA[$messages]]></code>
     </MixedAssignment>
-    <MixedInferredReturnType>
-      <code><![CDATA[bool]]></code>
-    </MixedInferredReturnType>
     <MixedReturnStatement>
       <code><![CDATA[\call_user_func_array([$this, $method], $args)]]></code>
     </MixedReturnStatement>
@@ -66,9 +63,6 @@
     <MixedFunctionCall>
       <code><![CDATA[\call_user_func_array($this->check, $args)]]></code>
     </MixedFunctionCall>
-    <MixedInferredReturnType>
-      <code><![CDATA[bool]]></code>
-    </MixedInferredReturnType>
     <MixedReturnStatement>
       <code><![CDATA[\call_user_func_array($this->check, $args)]]></code>
     </MixedReturnStatement>
@@ -83,12 +77,20 @@
     <InvalidClassConstantType>
       <code><![CDATA[MESSAGES]]></code>
     </InvalidClassConstantType>
+    <InvalidNullableReturnType>
+      <code><![CDATA[string]]></code>
+      <code><![CDATA[string]]></code>
+    </InvalidNullableReturnType>
     <MixedArgument>
       <code><![CDATA[$schema]]></code>
     </MixedArgument>
     <MixedAssignment>
       <code><![CDATA[$schema]]></code>
     </MixedAssignment>
+    <NullableReturnStatement>
+      <code><![CDATA[\preg_replace('/^([a-z]+):\/\/$/i', '$1', $schema)]]></code>
+      <code><![CDATA[\preg_replace('/^\/\/(.*)$/', '$1', $url)]]></code>
+    </NullableReturnStatement>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($defaultSchema)]]></code>
       <code><![CDATA[empty($schemas)]]></code>
@@ -140,7 +142,6 @@
       <code><![CDATA[MESSAGES]]></code>
     </InvalidClassConstantType>
     <MixedArrayOffset>
-      <code><![CDATA[self::IMAGE_TYPES[$image[self::IMAGE_TYPE]]]]></code>
       <code><![CDATA[self::IMAGE_TYPES[$image[self::IMAGE_TYPE]]]]></code>
     </MixedArrayOffset>
     <PossiblyInvalidArrayAccess>
@@ -197,9 +198,6 @@
       <code><![CDATA[$file->getStream()]]></code>
       <code><![CDATA[$file['tmp_name']]]></code>
     </MixedArgument>
-    <MixedInferredReturnType>
-      <code><![CDATA[?string]]></code>
-    </MixedInferredReturnType>
     <MixedMethodCall>
       <code><![CDATA[getStream]]></code>
     </MixedMethodCall>
@@ -278,10 +276,15 @@
     <MixedArrayAccess>
       <code><![CDATA[$this->config[$section][$name]]]></code>
       <code><![CDATA[$this->config[$section][$name]['class']]]></code>
-      <code><![CDATA[$this->config[$section][$name]['options']]]></code>
     </MixedArrayAccess>
   </file>
   <file src="src/RuleParser.php">
+    <FalsableReturnStatement>
+      <code><![CDATA[\json_encode($rule)]]></code>
+    </FalsableReturnStatement>
+    <InvalidFalsableReturnType>
+      <code><![CDATA[string]]></code>
+    </InvalidFalsableReturnType>
     <MixedArrayAccess>
       <code><![CDATA[$chunk[$index]]]></code>
     </MixedArrayAccess>
@@ -293,11 +296,6 @@
       <code><![CDATA[$rule]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
-    <MixedInferredReturnType>
-      <code><![CDATA[?string]]></code>
-      <code><![CDATA[array]]></code>
-      <code><![CDATA[array|callable|string]]></code>
-    </MixedInferredReturnType>
     <MixedReturnStatement>
       <code><![CDATA[$chunk[$index]]]></code>
       <code><![CDATA[$chunk[$index]]]></code>
@@ -309,6 +307,9 @@
       <code><![CDATA[$condition]]></code>
       <code><![CDATA[$function]]></code>
     </ArgumentTypeCoercion>
+    <IncompatibleTypeParameters>
+      <code><![CDATA[$autowire->resolve($this->factory)]]></code>
+    </IncompatibleTypeParameters>
     <InvalidArgument>
       <code><![CDATA[$check]]></code>
     </InvalidArgument>
@@ -322,20 +323,18 @@
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$condition]]></code>
     </MixedArgumentTypeCoercion>
-    <MixedArrayOffset>
-      <code><![CDATA[$this->rules[$id]]]></code>
-      <code><![CDATA[$this->rules[$id]]]></code>
-    </MixedArrayOffset>
     <MixedAssignment>
-      <code><![CDATA[$id]]></code>
       <code><![CDATA[$options]]></code>
       <code><![CDATA[$rule]]></code>
     </MixedAssignment>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[empty($id)]]></code>
+    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Validation.php">
-    <PossiblyInvalidArgument>
+    <MixedArgument>
       <code><![CDATA[$data]]></code>
-    </PossiblyInvalidArgument>
+    </MixedArgument>
   </file>
   <file src="src/Validator.php">
     <MixedAssignment>
