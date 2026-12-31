@@ -6,8 +6,8 @@ namespace Spiral\Validator\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
 use Spiral\Core\Container\Autowire;
-use Spiral\Validator\Config\ValidatorConfig;
 use Spiral\Validation\Exception\ValidationException;
+use Spiral\Validator\Config\ValidatorConfig;
 
 final class ConfigTest extends TestCase
 {

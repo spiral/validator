@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Checker;
 
+use Spiral\Validation\ValidationInterface;
 use Spiral\Validator\AbstractChecker;
 use Spiral\Validator\CheckerInterface;
-use Spiral\Validation\ValidationInterface;
 
 class ArrayChecker extends AbstractChecker
 {
