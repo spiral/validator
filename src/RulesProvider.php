@@ -26,6 +26,7 @@ final class RulesProvider implements RulesInterface
      *
      * Attention, for performance reasons method would cache all defined rules.
      */
+    #[\Override]
     public function getRules(mixed $rules): \Generator
     {
         foreach ($this->parser->split($rules) as $id => $rule) {
@@ -91,6 +92,7 @@ final class RulesProvider implements RulesInterface
     }
 
     /**
+     * @return \SplObjectStorage<ConditionInterface, array|null>|null
      * @throws ContainerException
      */
     private function makeConditions(array $conditions): ?\SplObjectStorage
@@ -109,8 +111,7 @@ final class RulesProvider implements RulesInterface
                 $autowire = new Autowire($condition);
             }
 
-            /** @psalm-suppress InvalidArgument */
-            $storage->attach($autowire->resolve($this->factory), $options);
+            $storage->offsetSet($autowire->resolve($this->factory), $options);
         }
 
         return $storage;

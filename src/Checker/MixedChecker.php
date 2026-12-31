@@ -50,6 +50,8 @@ final class MixedChecker extends AbstractChecker
 
     /**
      * Check if value matches value from another field.
+     *
+     * @psalm-suppress LooseEqualityComparison the non-strict mode compares loosely by contract
      */
     public function match(mixed $value, string $field, bool $strict = false): bool
     {

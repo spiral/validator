@@ -15,6 +15,7 @@ class Validation implements ValidationInterface
         protected RulesInterface $rules,
     ) {}
 
+    #[\Override]
     public function validate(mixed $data, array $rules, $context = null): ValidatorInterface
     {
         if ($data instanceof FilterBag) {
