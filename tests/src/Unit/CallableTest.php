@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Unit;
 
+use Spiral\Validator\Checker\TypeChecker;
 use Spiral\Validator\Tests\Unit\Fixtures\Check;
 use Spiral\Validator\Tests\Unit\Fixtures\TestChecker;
 use Spiral\Validator\Tests\Unit\Fixtures\Value;
-use Spiral\Validator\Checker\TypeChecker;
 
 final class CallableTest extends BaseTestCase
 {
