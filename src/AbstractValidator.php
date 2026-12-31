@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Spiral\Validator;
 
-use Spiral\Validation\ValidatorInterface;
 use Spiral\Validation\Exception\ValidationException;
+use Spiral\Validation\ValidatorInterface;
 
 abstract class AbstractValidator implements ValidatorInterface
 {
