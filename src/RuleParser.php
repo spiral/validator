@@ -15,6 +15,10 @@ final class RuleParser implements ParserInterface
     public const MESSAGES   = ['message', 'msg', 'error', 'err'];
     public const CONDITIONS = ['if', 'condition', 'conditions', 'where', 'when'];
 
+    /**
+     * @return \Generator<string|null, mixed, mixed, void>
+     */
+    #[\Override]
     public function split(mixed $rules): \Generator
     {
         $rules = \is_array($rules) ? $rules : [$rules];
@@ -29,6 +33,7 @@ final class RuleParser implements ParserInterface
         }
     }
 
+    #[\Override]
     public function parseCheck(mixed $chunk): array|callable|string
     {
         if (\is_string($chunk)) {
@@ -48,6 +53,7 @@ final class RuleParser implements ParserInterface
         return $function;
     }
 
+    #[\Override]
     public function parseArgs(mixed $chunk): array
     {
         if (!\is_array($chunk)) {
@@ -68,6 +74,7 @@ final class RuleParser implements ParserInterface
         return $chunk;
     }
 
+    #[\Override]
     public function parseMessage(mixed $chunk): ?string
     {
         if (!\is_array($chunk)) {
@@ -83,6 +90,7 @@ final class RuleParser implements ParserInterface
         return null;
     }
 
+    #[\Override]
     public function parseConditions(mixed $chunk): array
     {
         foreach (self::CONDITIONS as $index) {

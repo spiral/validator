@@ -17,6 +17,7 @@ final class Validator extends AbstractValidator
         parent::__construct($rules, $context, $ruleProvider);
     }
 
+    #[\Override]
     public function withData(mixed $data): ValidatorInterface
     {
         $validator = clone $this;
@@ -25,6 +26,7 @@ final class Validator extends AbstractValidator
         return $validator;
     }
 
+    #[\Override]
     public function getValue(string $field, mixed $default = null): mixed
     {
         $value = $this->data[$field] ?? $default;
@@ -36,6 +38,7 @@ final class Validator extends AbstractValidator
         return $value;
     }
 
+    #[\Override]
     public function hasValue(string $field): bool
     {
         return \array_key_exists($field, $this->data);
@@ -44,6 +47,7 @@ final class Validator extends AbstractValidator
     /**
      * Destruct the service.
      */
+    #[\Override]
     public function __destruct()
     {
         unset($this->data);

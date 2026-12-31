@@ -57,6 +57,7 @@ final class MixedChecker extends AbstractChecker
             return $value === $this->getValidator()->getValue($field, null);
         }
 
+        /** @psalm-suppress LooseEqualityComparison the non-strict mode of this public check is a loose comparison by contract */
         return $value == $this->getValidator()->getValue($field, null);
     }
 

@@ -28,6 +28,9 @@ final class ValidatorBootloader extends Bootloader
         RulesInterface::class => RulesProvider::class,
     ];
 
+    /**
+     * @param ConfiguratorInterface<ValidatorConfig> $config
+     */
     public function __construct(
         private readonly ConfiguratorInterface $config,
     ) {}
