@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace Spiral\Validator\Tests\Unit;
 
 use Spiral\Validator\Exception\ParserException;
+use Testo\Assert;
+use Testo\Expect;
+use Testo\Test;
 
+#[Test]
 final class ParserTest extends BaseTestCase
 {
     public function testClosure(): void
@@ -20,12 +24,12 @@ final class ParserTest extends BaseTestCase
             ],
         ]);
 
-        $this->assertFalse($validator->isValid());
+        Assert::false($validator->isValid());
     }
 
     public function testParseError(): void
     {
-        $this->expectException(ParserException::class);
+        Expect::exception(ParserException::class);
 
         $validator = $this->validation->validate([
             'name' => 'string',
@@ -35,7 +39,7 @@ final class ParserTest extends BaseTestCase
             ],
         ]);
 
-        $this->assertFalse($validator->isValid());
+        Assert::false($validator->isValid());
     }
 
     public function testArgumentsJsonCannotEncode(): void
@@ -47,7 +51,7 @@ final class ParserTest extends BaseTestCase
             ],
         ];
 
-        $this->assertTrue($this->validation->validate(['value' => 1], $rules)->isValid());
-        $this->assertFalse($this->validation->validate(['value' => 2], $rules)->isValid());
+        Assert::true($this->validation->validate(['value' => 1], $rules)->isValid());
+        Assert::false($this->validation->validate(['value' => 2], $rules)->isValid());
     }
 }

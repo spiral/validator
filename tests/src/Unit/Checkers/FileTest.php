@@ -8,7 +8,10 @@ use Nyholm\Psr7\UploadedFile;
 use Spiral\Files\Files;
 use Spiral\Files\FilesInterface;
 use Spiral\Validator\Tests\Unit\BaseTestCase;
+use Testo\Lifecycle\BeforeTest;
+use Testo\Test;
 
+#[Test]
 final class FileTest extends BaseTestCase
 {
     private $files;
@@ -311,6 +314,7 @@ final class FileTest extends BaseTestCase
         ]);
     }
 
+    #[BeforeTest]
     public function setUp(): void
     {
         parent::setUp();

@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Unit\Checkers;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use Spiral\Validator\Checker\ArrayChecker;
 use Spiral\Validator\Tests\Unit\BaseTestCase;
+use Testo\Assert;
+use Testo\Data\DataProvider;
+use Testo\Test;
 
+#[Test]
 final class ArrayTest extends BaseTestCase
 {
     public static function dataIsList(): iterable
@@ -139,15 +142,15 @@ final class ArrayTest extends BaseTestCase
         /** @var ArrayChecker $checker */
         $checker = $this->container->get(ArrayChecker::class);
 
-        $this->assertTrue($checker->of([1], 'is_int'));
-        $this->assertTrue($checker->of([1], 'integer'));
-        $this->assertTrue($checker->of(['1'], 'is_string'));
+        Assert::true($checker->of([1], 'is_int'));
+        Assert::true($checker->of([1], 'integer'));
+        Assert::true($checker->of(['1'], 'is_string'));
 
-        $this->assertFalse($checker->of(1, 'is_int'));
-        $this->assertFalse($checker->of([1], 'is_string'));
+        Assert::false($checker->of(1, 'is_int'));
+        Assert::false($checker->of([1], 'is_string'));
 
-        $this->assertTrue($checker->of([1, 2, 3], ['in_array', [1, 2, 3]]));
-        $this->assertFalse($checker->of([5, 6, 8], ['in_array', [1, 2, 3]]));
+        Assert::true($checker->of([1, 2, 3], ['in_array', [1, 2, 3]]));
+        Assert::false($checker->of([5, 6, 8], ['in_array', [1, 2, 3]]));
     }
 
     public function testCount(): void
@@ -155,10 +158,10 @@ final class ArrayTest extends BaseTestCase
         /** @var ArrayChecker $checker */
         $checker = $this->container->get(ArrayChecker::class);
 
-        $this->assertFalse($checker->count('foobar', 1));
-        $this->assertTrue($checker->count($this->createCountable(2), 2));
-        $this->assertTrue($checker->count([1, 2], 2));
-        $this->assertFalse($checker->count([1, 2], 3));
+        Assert::false($checker->count('foobar', 1));
+        Assert::true($checker->count($this->createCountable(2), 2));
+        Assert::true($checker->count([1, 2], 2));
+        Assert::false($checker->count([1, 2], 3));
     }
 
     public function testLonger(): void
@@ -166,11 +169,11 @@ final class ArrayTest extends BaseTestCase
         /** @var ArrayChecker $checker */
         $checker = $this->container->get(ArrayChecker::class);
 
-        $this->assertFalse($checker->longer('foobar', 1));
-        $this->assertTrue($checker->longer($this->createCountable(2), 1));
-        $this->assertTrue($checker->longer([1, 2], 1));
-        $this->assertTrue($checker->longer([1, 2], 2));
-        $this->assertFalse($checker->longer([1, 2], 3));
+        Assert::false($checker->longer('foobar', 1));
+        Assert::true($checker->longer($this->createCountable(2), 1));
+        Assert::true($checker->longer([1, 2], 1));
+        Assert::true($checker->longer([1, 2], 2));
+        Assert::false($checker->longer([1, 2], 3));
     }
 
     public function testShorter(): void
@@ -178,11 +181,11 @@ final class ArrayTest extends BaseTestCase
         /** @var ArrayChecker $checker */
         $checker = $this->container->get(ArrayChecker::class);
 
-        $this->assertFalse($checker->shorter('foobar', 1));
-        $this->assertTrue($checker->shorter($this->createCountable(2), 3));
-        $this->assertTrue($checker->shorter([1, 2], 3));
-        $this->assertTrue($checker->shorter([1, 2], 2));
-        $this->assertFalse($checker->shorter([1, 2], 1));
+        Assert::false($checker->shorter('foobar', 1));
+        Assert::true($checker->shorter($this->createCountable(2), 3));
+        Assert::true($checker->shorter([1, 2], 3));
+        Assert::true($checker->shorter([1, 2], 2));
+        Assert::false($checker->shorter([1, 2], 1));
     }
 
     public function testRange(): void
@@ -190,12 +193,12 @@ final class ArrayTest extends BaseTestCase
         /** @var ArrayChecker $checker */
         $checker = $this->container->get(ArrayChecker::class);
 
-        $this->assertFalse($checker->range('foobar', 1, 2));
-        $this->assertTrue($checker->range($this->createCountable(2), 0, 2));
-        $this->assertTrue($checker->range([1, 2], 1, 2));
-        $this->assertTrue($checker->range([1, 2], 2, 3));
-        $this->assertFalse($checker->range([1, 2], 0, 0));
-        $this->assertFalse($checker->range([1, 2], 3, 4));
+        Assert::false($checker->range('foobar', 1, 2));
+        Assert::true($checker->range($this->createCountable(2), 0, 2));
+        Assert::true($checker->range([1, 2], 1, 2));
+        Assert::true($checker->range([1, 2], 2, 3));
+        Assert::false($checker->range([1, 2], 0, 0));
+        Assert::false($checker->range([1, 2], 3, 4));
     }
 
     #[DataProvider('dataIsList')]
@@ -203,7 +206,7 @@ final class ArrayTest extends BaseTestCase
     {
         /** @var ArrayChecker $checker */
         $checker = $this->container->get(ArrayChecker::class);
-        self::assertSame($expectedResult, $checker->isList($value));
+        Assert::same($checker->isList($value), $expectedResult);
     }
 
     #[DataProvider('dataIsAssoc')]
@@ -211,7 +214,7 @@ final class ArrayTest extends BaseTestCase
     {
         /** @var ArrayChecker $checker */
         $checker = $this->container->get(ArrayChecker::class);
-        self::assertSame($expectedResult, $checker->isAssoc($value));
+        Assert::same($checker->isAssoc($value), $expectedResult);
     }
 
     #[DataProvider('dataExpectedValues')]
@@ -219,7 +222,7 @@ final class ArrayTest extends BaseTestCase
     {
         /** @var ArrayChecker $checker */
         $checker = $this->container->get(ArrayChecker::class);
-        self::assertSame($expectedResult, $checker->expectedValues($value, $expectedValues));
+        Assert::same($checker->expectedValues($value, $expectedValues), $expectedResult);
     }
 
     private function createCountable(int $count): \Countable

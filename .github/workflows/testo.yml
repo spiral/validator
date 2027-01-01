@@ -4,7 +4,7 @@ on:
     branches:
       - 1.x
 
-name: phpunit
+name: testo
 
 permissions:
   contents: read
@@ -14,11 +14,10 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  phpunit:
-    uses: spiral/gh-actions/.github/workflows/phpunit.yml@master
+  testo:
+    uses: spiral/gh-actions/.github/workflows/testo.yml@master
     with:
       os: >-
         ['ubuntu-latest']
-      php: '["8.2", "8.3", "8.4", "8.5", "8.6"]'
-      stability: >-
-        ['prefer-lowest', 'prefer-stable']
+      dependencies: >-
+        ['lowest', 'highest']

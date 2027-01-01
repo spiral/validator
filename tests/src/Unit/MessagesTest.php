@@ -4,24 +4,28 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Unit;
 
+use Testo\Assert;
+use Testo\Test;
+
+#[Test]
 final class MessagesTest extends BaseTestCase
 {
     public function testDefault(): void
     {
         $validator = $this->validation->validate([], ['name' => ['type::notEmpty']]);
-        $this->assertSame(['name' => 'This value is required.'], $validator->getErrors());
+        Assert::same($validator->getErrors(), ['name' => 'This value is required.']);
     }
 
     public function testWithData(): void
     {
         $validator = $this->validation->validate([], ['name' => ['type::notEmpty']]);
-        $this->assertSame(['name' => 'This value is required.'], $validator->getErrors());
+        Assert::same($validator->getErrors(), ['name' => 'This value is required.']);
 
         $validator = $validator->withData([]);
-        $this->assertSame(['name' => 'This value is required.'], $validator->getErrors());
+        Assert::same($validator->getErrors(), ['name' => 'This value is required.']);
 
         $validator = $validator->withData(['name' => 'John']);
-        $this->assertEmpty($validator->getErrors());
+        Assert::blank($validator->getErrors());
     }
 
     public function testMessage(): void
@@ -31,7 +35,7 @@ final class MessagesTest extends BaseTestCase
                 ['type::notEmpty', 'message' => 'Value is empty.'],
             ],
         ]);
-        $this->assertSame(['name' => 'Value is empty.'], $validator->getErrors());
+        Assert::same($validator->getErrors(), ['name' => 'Value is empty.']);
     }
 
     public function testMsg(): void
@@ -41,7 +45,7 @@ final class MessagesTest extends BaseTestCase
                 ['type::notEmpty', 'msg' => 'Value is empty.'],
             ],
         ]);
-        $this->assertSame(['name' => 'Value is empty.'], $validator->getErrors());
+        Assert::same($validator->getErrors(), ['name' => 'Value is empty.']);
     }
 
     public function testError(): void
@@ -51,7 +55,7 @@ final class MessagesTest extends BaseTestCase
                 ['type::notEmpty', 'error' => 'Value is empty.'],
             ],
         ]);
-        $this->assertSame(['name' => 'Value is empty.'], $validator->getErrors());
+        Assert::same($validator->getErrors(), ['name' => 'Value is empty.']);
     }
 
     public function testErr(): void
@@ -61,6 +65,6 @@ final class MessagesTest extends BaseTestCase
                 ['type::notEmpty', 'err' => 'Value is empty.'],
             ],
         ]);
-        $this->assertSame(['name' => 'Value is empty.'], $validator->getErrors());
+        Assert::same($validator->getErrors(), ['name' => 'Value is empty.']);
     }
 }

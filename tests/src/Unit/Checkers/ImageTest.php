@@ -7,7 +7,10 @@ namespace Spiral\Validator\Tests\Unit\Checkers;
 use Spiral\Files\Files;
 use Spiral\Files\FilesInterface;
 use Spiral\Validator\Tests\Unit\BaseTestCase;
+use Testo\Lifecycle\BeforeTest;
+use Testo\Test;
 
+#[Test]
 final class ImageTest extends BaseTestCase
 {
     private $files;
@@ -136,6 +139,7 @@ final class ImageTest extends BaseTestCase
         ]);
     }
 
+    #[BeforeTest]
     public function setUp(): void
     {
         parent::setUp();

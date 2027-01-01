@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Unit;
 
-use PHPUnit\Framework\TestCase;
 use Spiral\Core\Container;
 use Spiral\Validation\ValidationInterface;
 use Spiral\Validator\Checker\AddressChecker;
@@ -18,8 +17,10 @@ use Spiral\Validator\RuleParser;
 use Spiral\Validator\RulesInterface;
 use Spiral\Validator\RulesProvider;
 use Spiral\Validator\Validation;
+use Testo\Assert;
+use Testo\Lifecycle\BeforeTest;
 
-abstract class BaseTestCase extends TestCase
+abstract class BaseTestCase
 {
     public const CONFIG = [
         'checkers' => [
@@ -43,6 +44,7 @@ abstract class BaseTestCase extends TestCase
     /**
      * @throws \Throwable
      */
+    #[BeforeTest]
     public function setUp(): void
     {
         $this->container = new Container();
@@ -58,17 +60,14 @@ abstract class BaseTestCase extends TestCase
 
     protected function assertValid(array $data, array $rules): void
     {
-        $this->assertTrue(
-            $this->validation->validate($data, $rules)->isValid(),
-            'Validation FAILED',
-        );
+        Assert::true($this->validation->validate($data, $rules)->isValid(), 'Validation FAILED');
     }
 
     protected function assertNotValid(string $error, array $data, array $rules): void
     {
         $validator = $this->validation->validate($data, $rules);
 
-        $this->assertFalse($validator->isValid(), 'Validation PASSED');
-        $this->assertArrayHasKey($error, $validator->getErrors());
+        Assert::false($validator->isValid(), 'Validation PASSED');
+        Assert::array($validator->getErrors())->hasKeys($error);
     }
 }

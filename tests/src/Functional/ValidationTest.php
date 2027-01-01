@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Functional;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use Spiral\Filters\Exception\ValidationException;
 use Spiral\Filters\InputInterface;
 use Spiral\Validator\App\Request\FilterWithArrayMapping;
 use Spiral\Validator\App\Request\SimpleFilter;
+use Testo\Assert;
+use Testo\Data\DataProvider;
+use Testo\Expect;
+use Testo\Test;
 
 final class ValidationTest extends BaseTestCase
 {
@@ -30,21 +33,23 @@ final class ValidationTest extends BaseTestCase
     }
 
     #[DataProvider('requestsSuccessProvider')]
+    #[Test]
     public function testValidationSuccess(string $filterClass, array $data): void
     {
         $this->getContainer()->bind(InputInterface::class, $this->initInputScope($data));
 
         $filter = $this->getContainer()->get($filterClass);
 
-        $this->assertSame($data, $filter->getData());
+        Assert::same($filter->getData(), $data);
     }
 
     #[DataProvider('requestsErrorProvider')]
+    #[Test]
     public function testValidationError(string $filterClass, array $data): void
     {
         $this->getContainer()->bind(InputInterface::class, $this->initInputScope($data));
 
-        $this->expectException(ValidationException::class);
+        Expect::exception(ValidationException::class);
         $this->getContainer()->get($filterClass);
     }
 

@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Unit\Checkers;
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 use Spiral\Validator\Checker\StringChecker;
+use Testo\Assert;
+use Testo\Data\DataProvider;
+use Testo\Test;
 
-final class StringsTest extends TestCase
+#[Test]
+final class StringsTest
 {
     public static function dataEmpty(): iterable
     {
@@ -88,90 +90,85 @@ final class StringsTest extends TestCase
     {
         $checker = new StringChecker();
 
-        $this->assertFalse($checker->shorter('abc', 2));
-        $this->assertFalse($checker->shorter('абв', 2));
+        Assert::false($checker->shorter('abc', 2));
+        Assert::false($checker->shorter('абв', 2));
 
-        $this->assertTrue($checker->shorter('abc', 3));
-        $this->assertTrue($checker->shorter('абв', 3));
+        Assert::true($checker->shorter('abc', 3));
+        Assert::true($checker->shorter('абв', 3));
 
-        $this->assertTrue($checker->shorter('abc', 4));
-        $this->assertTrue($checker->shorter('абв', 4));
+        Assert::true($checker->shorter('abc', 4));
+        Assert::true($checker->shorter('абв', 4));
 
-        $this->assertFalse($checker->shorter(null, 4));
-        $this->assertFalse($checker->shorter([], 4));
+        Assert::false($checker->shorter(null, 4));
+        Assert::false($checker->shorter([], 4));
     }
 
     public function testLonger(): void
     {
         $checker = new StringChecker();
 
-        $this->assertTrue($checker->longer('abc', 2));
-        $this->assertTrue($checker->longer('абв', 2));
+        Assert::true($checker->longer('abc', 2));
+        Assert::true($checker->longer('абв', 2));
 
-        $this->assertTrue($checker->longer('abc', 3));
-        $this->assertTrue($checker->longer('абв', 3));
+        Assert::true($checker->longer('abc', 3));
+        Assert::true($checker->longer('абв', 3));
 
-        $this->assertFalse($checker->longer('abc', 4));
-        $this->assertFalse($checker->longer('абв', 4));
+        Assert::false($checker->longer('abc', 4));
+        Assert::false($checker->longer('абв', 4));
 
-        $this->assertFalse($checker->longer(null, 4));
-        $this->assertFalse($checker->longer([], 4));
+        Assert::false($checker->longer(null, 4));
+        Assert::false($checker->longer([], 4));
     }
 
     public function testLength(): void
     {
         $checker = new StringChecker();
 
-        $this->assertTrue($checker->length('abc', 3));
-        $this->assertTrue($checker->length('абв', 3));
+        Assert::true($checker->length('abc', 3));
+        Assert::true($checker->length('абв', 3));
 
-        $this->assertFalse($checker->length('abc', 5));
-        $this->assertFalse($checker->length('абв', 5));
+        Assert::false($checker->length('abc', 5));
+        Assert::false($checker->length('абв', 5));
 
-        $this->assertFalse($checker->length(null, 5));
-        $this->assertFalse($checker->length([], 2));
+        Assert::false($checker->length(null, 5));
+        Assert::false($checker->length([], 2));
     }
 
     public function testRange(): void
     {
         $checker = new StringChecker();
 
-        $this->assertTrue($checker->range('abc', 2, 4));
-        $this->assertTrue($checker->range('абв', 1, 100));
+        Assert::true($checker->range('abc', 2, 4));
+        Assert::true($checker->range('абв', 1, 100));
 
-        $this->assertTrue($checker->range('abc', 0, 3));
-        $this->assertTrue($checker->range('абв', 3, 20));
+        Assert::true($checker->range('abc', 0, 3));
+        Assert::true($checker->range('абв', 3, 20));
 
-        $this->assertFalse($checker->range('abc', 5, 10));
-        $this->assertFalse($checker->range('абв', 0, 2));
+        Assert::false($checker->range('abc', 5, 10));
+        Assert::false($checker->range('абв', 0, 2));
 
-        $this->assertFalse($checker->range(null, 0, 2));
-        $this->assertFalse($checker->range([], 0, 2));
+        Assert::false($checker->range(null, 0, 2));
+        Assert::false($checker->range([], 0, 2));
     }
 
     public function testRegexp(): void
     {
         $checker = new StringChecker();
 
-        $this->assertTrue($checker->regexp('abc', '/^abc$/'));
-        $this->assertTrue($checker->regexp('AbCdE---', '/^ab[dEC]{3}/i'));
+        Assert::true($checker->regexp('abc', '/^abc$/'));
+        Assert::true($checker->regexp('AbCdE---', '/^ab[dEC]{3}/i'));
 
-        $this->assertFalse($checker->regexp('cba', '/^abc$/'));
-        $this->assertFalse($checker->regexp('AbCfE---', '/^ab[dEC]{3}/i'));
+        Assert::false($checker->regexp('cba', '/^abc$/'));
+        Assert::false($checker->regexp('AbCfE---', '/^ab[dEC]{3}/i'));
 
-        $this->assertFalse($checker->regexp(null, '/^abc$/'));
-        $this->assertFalse($checker->regexp([], '/^ab[dEC]{3}/i'));
+        Assert::false($checker->regexp(null, '/^abc$/'));
+        Assert::false($checker->regexp([], '/^ab[dEC]{3}/i'));
     }
 
-    /**
-     * @dataProvider dpShorterBytes
-     */
+    #[DataProvider('dpShorterBytes')]
     public function testShorterBytes(mixed $text, int $val, bool $expected = true): void
     {
-        $this->assertEquals(
-            $expected,
-            (new StringChecker())->shorterBytes($text, $val),
-        );
+        Assert::equals((new StringChecker())->shorterBytes($text, $val), $expected);
     }
 
     public function dpShorterBytes(): iterable
@@ -192,15 +189,10 @@ final class StringsTest extends TestCase
         yield [[], 0, false];
     }
 
-    /**
-     * @dataProvider dpLongerBytes
-     */
+    #[DataProvider('dpLongerBytes')]
     public function testLongerBytes(mixed $text, int $val, bool $expected = true): void
     {
-        $this->assertEquals(
-            $expected,
-            (new StringChecker())->longerBytes($text, $val),
-        );
+        Assert::equals((new StringChecker())->longerBytes($text, $val), $expected);
     }
 
     public function dpLongerBytes(): iterable
@@ -224,15 +216,10 @@ final class StringsTest extends TestCase
         yield [[], 0, false];
     }
 
-    /**
-     * @dataProvider dpLengthBytes
-     */
+    #[DataProvider('dpLengthBytes')]
     public function testLengthBytes(mixed $text, int $val, bool $expected = true): void
     {
-        $this->assertEquals(
-            $expected,
-            (new StringChecker())->lengthBytes($text, $val),
-        );
+        Assert::equals((new StringChecker())->lengthBytes($text, $val), $expected);
     }
 
     public function dpLengthBytes(): iterable
@@ -254,15 +241,10 @@ final class StringsTest extends TestCase
         yield [[], 0, false];
     }
 
-    /**
-     * @dataProvider dbRangeBytes
-     */
+    #[DataProvider('dbRangeBytes')]
     public function testRangeBytes(mixed $text, int $v1, int $v2, bool $expected = true): void
     {
-        $this->assertEquals(
-            $expected,
-            (new StringChecker())->rangeBytes($text, $v1, $v2),
-        );
+        Assert::equals((new StringChecker())->rangeBytes($text, $v1, $v2), $expected);
     }
 
     public function dbRangeBytes(): iterable
@@ -286,24 +268,24 @@ final class StringsTest extends TestCase
     #[DataProvider('dataUppercase')]
     public function testUppercase(mixed $value, bool $expectedResult): void
     {
-        self::assertSame($expectedResult, (new StringChecker())->uppercase($value));
+        Assert::same((new StringChecker())->uppercase($value), $expectedResult);
     }
 
     #[DataProvider('dataLowercase')]
     public function testLowercase(mixed $value, bool $expectedResult): void
     {
-        self::assertSame($expectedResult, (new StringChecker())->lowercase($value));
+        Assert::same((new StringChecker())->lowercase($value), $expectedResult);
     }
 
     #[DataProvider('dataEmpty')]
     public function testEmpty(mixed $value, bool $expectedResult): void
     {
-        self::assertSame($expectedResult, (new StringChecker())->empty($value));
+        Assert::same((new StringChecker())->empty($value), $expectedResult);
     }
 
     #[DataProvider('dataNotEmpty')]
     public function testNotEmpty(mixed $value, bool $expectedResult): void
     {
-        self::assertSame($expectedResult, (new StringChecker())->notEmpty($value));
+        Assert::same((new StringChecker())->notEmpty($value), $expectedResult);
     }
 }

@@ -3,7 +3,7 @@
     "source": {
         "directories": ["src"]
     },
-    "testFramework": "phpunit",
+    "testFramework": "testo",
     "tmpDir": "runtime",
     "timeout": 10,
     "logs": {

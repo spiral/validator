@@ -4,69 +4,71 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Unit\Checkers;
 
-use PHPUnit\Framework\TestCase;
 use Spiral\Validator\Checker\AddressChecker;
+use Testo\Assert;
+use Testo\Test;
 
-final class AddressTest extends TestCase
+#[Test]
+final class AddressTest
 {
     public function testEmail(): void
     {
         $checker = new AddressChecker();
 
-        $this->assertTrue($checker->email('test@email.com'));
-        $this->assertTrue($checker->email('te.st@email.uk'));
+        Assert::true($checker->email('test@email.com'));
+        Assert::true($checker->email('te.st@email.uk'));
 
-        $this->assertFalse($checker->email('test#email.com'));
-        $this->assertFalse($checker->email('test.email.com'));
+        Assert::false($checker->email('test#email.com'));
+        Assert::false($checker->email('test.email.com'));
     }
 
     public function testUrlWithSchema(): void
     {
         $checker = new AddressChecker();
 
-        $this->assertTrue($checker->url('http://domain.com', ['http']));
-        $this->assertTrue($checker->url('http://domain.com', ['http', 'https']));
-        $this->assertTrue($checker->url('http://domain.com', ['http://']));
+        Assert::true($checker->url('http://domain.com', ['http']));
+        Assert::true($checker->url('http://domain.com', ['http', 'https']));
+        Assert::true($checker->url('http://domain.com', ['http://']));
         //No schema requirements
-        $this->assertTrue($checker->url('http://domain.com', []));
-        $this->assertTrue($checker->url('http://domain.com'));
+        Assert::true($checker->url('http://domain.com', []));
+        Assert::true($checker->url('http://domain.com'));
 
         //Schema mismatch
-        $this->assertFalse($checker->url('http://domain.com', ['https']));
-        $this->assertFalse($checker->url('http://domain.com', ['']));
-        $this->assertFalse($checker->url('hhttp://domain.com', ['http']));
+        Assert::false($checker->url('http://domain.com', ['https']));
+        Assert::false($checker->url('http://domain.com', ['']));
+        Assert::false($checker->url('hhttp://domain.com', ['http']));
         //Invalid required schema
-        $this->assertFalse($checker->url('http://domain.com', ['http:/']));
+        Assert::false($checker->url('http://domain.com', ['http:/']));
     }
 
     public function testUrlWithoutSchema(): void
     {
         $checker = new AddressChecker();
 
-        $this->assertTrue($checker->url('//domain.com', ['http', 'https'], 'http'));
-        $this->assertTrue($checker->url('domain.com', ['http', 'https'], 'http'));
-        $this->assertTrue($checker->url('domain.com', [], 'http'));
-        $this->assertTrue($checker->url('domain.com', null, 'http'));
-        $this->assertTrue($checker->url('domain', null, 'http'));
-        $this->assertTrue($checker->url('http/domain.com', ['http'], 'http'));
+        Assert::true($checker->url('//domain.com', ['http', 'https'], 'http'));
+        Assert::true($checker->url('domain.com', ['http', 'https'], 'http'));
+        Assert::true($checker->url('domain.com', [], 'http'));
+        Assert::true($checker->url('domain.com', null, 'http'));
+        Assert::true($checker->url('domain', null, 'http'));
+        Assert::true($checker->url('http/domain.com', ['http'], 'http'));
 
         //Invalid URL
-        $this->assertFalse($checker->url('://domain.com', ['http']));
-        $this->assertFalse($checker->url('://domain.com', ['http'], 'http'));
-        $this->assertFalse($checker->url('http:/domain.com', ['http']));
-        $this->assertFalse($checker->url('http/domain.com', ['http']));
-        $this->assertFalse($checker->url('/domain.com', ['http', 'https']));
-        $this->assertFalse($checker->url('/domain.com', ['http', 'https'], 'http'));
+        Assert::false($checker->url('://domain.com', ['http']));
+        Assert::false($checker->url('://domain.com', ['http'], 'http'));
+        Assert::false($checker->url('http:/domain.com', ['http']));
+        Assert::false($checker->url('http/domain.com', ['http']));
+        Assert::false($checker->url('/domain.com', ['http', 'https']));
+        Assert::false($checker->url('/domain.com', ['http', 'https'], 'http'));
         //No default schema
-        $this->assertFalse($checker->url('//domain.com', ['http', 'https']));
+        Assert::false($checker->url('//domain.com', ['http', 'https']));
         //No schema
-        $this->assertFalse($checker->url('domain.com'));
+        Assert::false($checker->url('domain.com'));
     }
 
     public function testUri(): void
     {
         $checker = new AddressChecker();
         $longUri = 'https://john.doe:pwd@www.example.com:123/forum/questions/?tag=networking&order=newest#top';
-        $this->assertTrue($checker->uri($longUri));
+        Assert::true($checker->uri($longUri));
     }
 }

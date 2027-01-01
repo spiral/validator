@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Spiral\Validator\Tests\Functional;
 
 use Spiral\Validation\ValidationInterface;
+use Testo\Assert;
+use Testo\Test;
 
 /**
  * @coversDefaultClass \Spiral\Validator\Checker\NumberChecker
@@ -16,11 +18,12 @@ final class NumberCheckerTest extends BaseTestCase
      * @covers ::higher
      * @covers ::lower
      */
+    #[Test]
     public function testBeforeAfterErrorMessage(): void
     {
         /** @var ValidationInterface $v */
         $v = $this->getContainer()->get(ValidationInterface::class);
-        $this->assertNotNull($v);
+        Assert::notNull($v);
         $res = $v->validate(
             [
                 'inRange' => 10,
@@ -39,14 +42,11 @@ final class NumberCheckerTest extends BaseTestCase
                 ],
             ],
         );
-        $this->assertFalse($res->isValid());
-        $this->assertEquals(
-            [
-                'inRange' => 'Your value should be in range of 1-5.',
-                'higher' => 'Your value should be equal to or higher than 10.',
-                'lower' => 'Your value should be equal to or lower than 10.',
-            ],
-            $res->getErrors(),
-        );
+        Assert::false($res->isValid());
+        Assert::equals($res->getErrors(), [
+            'inRange' => 'Your value should be in range of 1-5.',
+            'higher' => 'Your value should be equal to or higher than 10.',
+            'lower' => 'Your value should be equal to or lower than 10.',
+        ]);
     }
 }
