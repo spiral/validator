@@ -304,9 +304,6 @@
     <IncompatibleTypeParameters>
       <code><![CDATA[$autowire->resolve($this->factory)]]></code>
     </IncompatibleTypeParameters>
-    <InvalidArgument>
-      <code><![CDATA[$check]]></code>
-    </InvalidArgument>
     <MixedArgument>
       <code><![CDATA[$check]]></code>
       <code><![CDATA[$check[0]]]></code>
@@ -315,6 +312,7 @@
       <code><![CDATA[$rule]]></code>
     </MixedArgument>
     <MixedArgumentTypeCoercion>
+      <code><![CDATA[$check]]></code>
       <code><![CDATA[$condition]]></code>
     </MixedArgumentTypeCoercion>
     <MixedAssignment>
