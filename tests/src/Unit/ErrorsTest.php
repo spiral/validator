@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Spiral\Validator\Tests\Unit;
 
 use Spiral\Validator\Validator;
+use Testo\Assert;
+use Testo\Test;
 
+#[Test]
 final class ErrorsTest extends BaseTestCase
 {
     public function testHasError(): void
@@ -14,7 +17,7 @@ final class ErrorsTest extends BaseTestCase
          * @var Validator $validator
          */
         $validator = $this->validation->validate([], ['name' => ['type::notEmpty']]);
-        $this->assertTrue($validator->hasError('name'));
+        Assert::true($validator->hasError('name'));
     }
 
     public function testMultipleErrors(): void
@@ -35,9 +38,6 @@ final class ErrorsTest extends BaseTestCase
             ],
         );
 
-        $this->assertSame(
-            'Must be a valid email address.',
-            $validator->getErrors()['name'],
-        );
+        Assert::same($validator->getErrors()['name'], 'Must be a valid email address.');
     }
 }

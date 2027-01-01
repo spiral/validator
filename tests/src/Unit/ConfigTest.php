@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Unit;
 
-use PHPUnit\Framework\TestCase;
 use Spiral\Core\Container\Autowire;
 use Spiral\Validation\Exception\ValidationException;
 use Spiral\Validator\Config\ValidatorConfig;
+use Testo\Assert;
+use Testo\Expect;
+use Testo\Test;
 
-final class ConfigTest extends TestCase
+#[Test]
+final class ConfigTest
 {
     public function testHasChecker(): void
     {
@@ -19,8 +22,8 @@ final class ConfigTest extends TestCase
             ],
         ]);
 
-        $this->assertTrue($config->hasChecker('checker'));
-        $this->assertFalse($config->hasChecker('other'));
+        Assert::true($config->hasChecker('checker'));
+        Assert::false($config->hasChecker('other'));
     }
 
     public function testHasCondition(): void
@@ -31,8 +34,8 @@ final class ConfigTest extends TestCase
             ],
         ]);
 
-        $this->assertTrue($config->hasCondition('condition'));
-        $this->assertFalse($config->hasCondition('other'));
+        Assert::true($config->hasCondition('condition'));
+        Assert::false($config->hasCondition('other'));
     }
 
     public function testGetChecker(): void
@@ -43,7 +46,7 @@ final class ConfigTest extends TestCase
             ],
         ]);
 
-        $this->assertInstanceOf(Autowire::class, $config->getChecker('checker'));
+        Assert::instanceOf($config->getChecker('checker'), Autowire::class);
     }
 
     public function testGetCondition(): void
@@ -54,12 +57,12 @@ final class ConfigTest extends TestCase
             ],
         ]);
 
-        $this->assertInstanceOf(Autowire::class, $config->getCondition('condition'));
+        Assert::instanceOf($config->getCondition('condition'), Autowire::class);
     }
 
     public function testGetCheckerException(): void
     {
-        $this->expectException(ValidationException::class);
+        Expect::exception(ValidationException::class);
 
         $config = new ValidatorConfig([
             'checkers' => [
@@ -72,7 +75,7 @@ final class ConfigTest extends TestCase
 
     public function testGetConditionException(): void
     {
-        $this->expectException(ValidationException::class);
+        Expect::exception(ValidationException::class);
 
         $config = new ValidatorConfig([
             'conditions' => [
@@ -93,7 +96,7 @@ final class ConfigTest extends TestCase
             ],
         ]);
 
-        $this->assertInstanceOf(Autowire::class, $config->getChecker('checker'));
+        Assert::instanceOf($config->getChecker('checker'), Autowire::class);
     }
 
     public function testGetConditionExtended(): void
@@ -106,7 +109,7 @@ final class ConfigTest extends TestCase
             ],
         ]);
 
-        $this->assertInstanceOf(Autowire::class, $config->getCondition('condition'));
+        Assert::instanceOf($config->getCondition('condition'), Autowire::class);
     }
 
     public function testGetCheckerExtendedWithOptions(): void
@@ -120,7 +123,7 @@ final class ConfigTest extends TestCase
             ],
         ]);
 
-        $this->assertInstanceOf(Autowire::class, $config->getChecker('checker'));
+        Assert::instanceOf($config->getChecker('checker'), Autowire::class);
     }
 
     public function testGetConditionWithOptions(): void
@@ -134,12 +137,12 @@ final class ConfigTest extends TestCase
             ],
         ]);
 
-        $this->assertInstanceOf(Autowire::class, $config->getCondition('condition'));
+        Assert::instanceOf($config->getCondition('condition'), Autowire::class);
     }
 
     public function testInvalid(): void
     {
-        $this->expectException(ValidationException::class);
+        Expect::exception(ValidationException::class);
 
         $config = new ValidatorConfig([
             'checkers' => [
@@ -152,7 +155,7 @@ final class ConfigTest extends TestCase
 
     public function testInvalidCondition(): void
     {
-        $this->expectException(ValidationException::class);
+        Expect::exception(ValidationException::class);
 
         $config = new ValidatorConfig([
             'conditions' => [

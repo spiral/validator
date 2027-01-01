@@ -14,7 +14,12 @@ use Spiral\Validator\Condition;
 use Spiral\Validator\RulesInterface;
 use Spiral\Validator\Tests\Unit\Fixtures\PayloadCondition;
 use Spiral\Validator\Tests\Unit\Fixtures\TestCondition;
+use Testo\Assert;
+use Testo\Expect;
+use Testo\Lifecycle\BeforeTest;
+use Testo\Test;
 
+#[Test]
 final class ConditionsTest extends BaseTestCase
 {
     public const CONFIG = [
@@ -48,7 +53,7 @@ final class ConditionsTest extends BaseTestCase
 
     public function testUnknown(): void
     {
-        $this->expectException(NotFoundException::class);
+        Expect::exception(NotFoundException::class);
 
         $rules = $this->rules->getRules([
             'i' => [
@@ -74,11 +79,11 @@ final class ConditionsTest extends BaseTestCase
         foreach ($rules as $rule) {
             $count = 0;
             foreach ($rule->getConditions() as $condition) {
-                $this->assertInstanceOf(TestCondition::class, $condition);
+                Assert::instanceOf($condition, TestCondition::class);
                 $count++;
             }
 
-            $this->assertEquals(1, $count);
+            Assert::equals($count, 1);
         }
     }
 
@@ -95,11 +100,11 @@ final class ConditionsTest extends BaseTestCase
         $validator = $this->validation->validate(['i' => 1, 'j' => 2], [], ['k' => 3]);
         foreach ($rules as $rule) {
             foreach ($rule->getConditions() as $condition) {
-                $this->assertTrue($condition->isMet($validator, 'i', 1));
-                $this->assertTrue($condition->isMet($validator, 'j', 2));
-                $this->assertTrue($condition->isMet($validator, 'k', 3));
+                Assert::true($condition->isMet($validator, 'i', 1));
+                Assert::true($condition->isMet($validator, 'j', 2));
+                Assert::true($condition->isMet($validator, 'k', 3));
 
-                $this->assertFalse($condition->isMet($validator, 'l', 4));
+                Assert::false($condition->isMet($validator, 'l', 4));
             }
         }
     }
@@ -293,6 +298,7 @@ final class ConditionsTest extends BaseTestCase
         );
     }
 
+    #[BeforeTest]
     public function setUp(): void
     {
         parent::setUp();

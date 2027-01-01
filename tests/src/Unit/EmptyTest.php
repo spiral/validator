@@ -4,48 +4,52 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Unit;
 
+use Testo\Assert;
+use Testo\Test;
+
+#[Test]
 final class EmptyTest extends BaseTestCase
 {
     public function testNoRules(): void
     {
         $result = $this->validation->validate([], []);
-        $this->assertTrue($result->isValid());
-        $this->assertSame([], $result->getErrors());
+        Assert::true($result->isValid());
+        Assert::same($result->getErrors(), []);
 
         $result = $this->validation->validate(['email' => 'user@example.com'], []);
-        $this->assertTrue($result->isValid());
-        $this->assertSame([], $result->getErrors());
+        Assert::true($result->isValid());
+        Assert::same($result->getErrors(), []);
     }
 
     public function testNotEmpty(): void
     {
         $result = $this->validation->validate([], ['name' => ['type::notEmpty']]);
-        $this->assertFalse($result->isValid());
-        $this->assertSame(['name' => 'This value is required.'], $result->getErrors());
+        Assert::false($result->isValid());
+        Assert::same($result->getErrors(), ['name' => 'This value is required.']);
 
         $result = $this->validation->validate(['name' => null], ['name' => ['type::notEmpty']]);
-        $this->assertFalse($result->isValid());
+        Assert::false($result->isValid());
 
         $result = $this->validation->validate(['name' => ''], ['name' => ['type::notEmpty']]);
-        $this->assertFalse($result->isValid());
+        Assert::false($result->isValid());
 
         $result = $this->validation->validate(['name' => 'John Doe'], ['name' => ['type::notEmpty']]);
-        $this->assertTrue($result->isValid());
+        Assert::true($result->isValid());
     }
 
     public function testNotEmptyShorter(): void
     {
         $result = $this->validation->validate([], ['name' => 'notEmpty']);
-        $this->assertFalse($result->isValid());
-        $this->assertSame(['name' => 'This value is required.'], $result->getErrors());
+        Assert::false($result->isValid());
+        Assert::same($result->getErrors(), ['name' => 'This value is required.']);
 
         $result = $this->validation->validate(['name' => null], ['name' => 'notEmpty']);
-        $this->assertFalse($result->isValid());
+        Assert::false($result->isValid());
 
         $result = $this->validation->validate(['name' => ''], ['name' => 'notEmpty']);
-        $this->assertFalse($result->isValid());
+        Assert::false($result->isValid());
 
         $result = $this->validation->validate(['name' => 'John Doe'], ['name' => 'notEmpty']);
-        $this->assertTrue($result->isValid());
+        Assert::true($result->isValid());
     }
 }

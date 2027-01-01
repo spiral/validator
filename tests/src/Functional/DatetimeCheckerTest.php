@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Spiral\Validator\Tests\Functional;
 
 use Spiral\Validation\ValidationInterface;
+use Testo\Assert;
+use Testo\Test;
 
 /**
  * @coversDefaultClass \Spiral\Validator\Checker\DatetimeChecker
@@ -14,11 +16,12 @@ final class DatetimeCheckerTest extends BaseTestCase
     /**
      * @covers ::after
      */
+    #[Test]
     public function testBeforeAfterErrorMessage(): void
     {
         /** @var ValidationInterface $v */
         $v = $this->getContainer()->get(ValidationInterface::class);
-        $this->assertNotNull($v);
+        Assert::notNull($v);
         $res = $v->validate(
             [
                 'dateBefore' => '2024-12-12',
@@ -33,13 +36,10 @@ final class DatetimeCheckerTest extends BaseTestCase
                 ],
             ],
         );
-        $this->assertFalse($res->isValid());
-        $this->assertEquals(
-            [
-                'dateBefore' => 'Value dateBefore should come before value dateAfter.',
-                'dateAfter' => 'Value dateAfter should come after value dateBefore.',
-            ],
-            $res->getErrors(),
-        );
+        Assert::false($res->isValid());
+        Assert::equals($res->getErrors(), [
+            'dateBefore' => 'Value dateBefore should come before value dateAfter.',
+            'dateAfter' => 'Value dateAfter should come after value dateBefore.',
+        ]);
     }
 }

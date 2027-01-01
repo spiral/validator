@@ -10,7 +10,9 @@ use Spiral\Validator\Condition\WithAllCondition;
 use Spiral\Validator\Condition\WithAnyCondition;
 use Spiral\Validator\Condition\WithoutAllCondition;
 use Spiral\Validator\Condition\WithoutAnyCondition;
+use Testo\Test;
 
+#[Test]
 final class AliasedConditionsTest extends BaseTestCase
 {
     public const CONFIG = [

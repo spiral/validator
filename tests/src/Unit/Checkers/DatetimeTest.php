@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Unit\Checkers;
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 use Spiral\Validation\ValidatorInterface;
 use Spiral\Validator\Checker\DatetimeChecker;
+use Testo\Assert;
+use Testo\Data\DataProvider;
+use Testo\Test;
 
-final class DatetimeTest extends TestCase
+#[Test]
+final class DatetimeTest
 {
     public static function nowProvider(): iterable
     {
@@ -308,7 +310,7 @@ final class DatetimeTest extends TestCase
     {
         $checker = new DatetimeChecker($now);
 
-        $this->assertSame($expected, $checker->future($value, $orNow, $useMicroseconds));
+        Assert::same($checker->future($value, $orNow, $useMicroseconds), $expected);
     }
 
     /**
@@ -322,7 +324,7 @@ final class DatetimeTest extends TestCase
 
         $checker = new DatetimeChecker();
 
-        $this->assertSame($expected, $checker->future($value, $orNow, $useMicroseconds));
+        Assert::same($checker->future($value, $orNow, $useMicroseconds), $expected);
     }
 
     /**
@@ -335,7 +337,7 @@ final class DatetimeTest extends TestCase
 
         $checker = new DatetimeChecker();
 
-        $this->assertSame($expected, $checker->past($value, $orNow, $useMicroseconds));
+        Assert::same($checker->past($value, $orNow, $useMicroseconds), $expected);
     }
 
     /**
@@ -346,7 +348,7 @@ final class DatetimeTest extends TestCase
     {
         $checker = new DatetimeChecker();
 
-        $this->assertSame($expected, $checker->format($value, $format));
+        Assert::same($checker->format($value, $format), $expected);
     }
 
     /**
@@ -357,7 +359,7 @@ final class DatetimeTest extends TestCase
     {
         $checker = new DatetimeChecker();
 
-        $this->assertSame($expected, $checker->valid($value));
+        Assert::same($checker->valid($value), $expected);
     }
 
     public function testTimezone(): void
@@ -365,11 +367,11 @@ final class DatetimeTest extends TestCase
         $checker = new DatetimeChecker();
 
         foreach (\DateTimeZone::listIdentifiers() as $identifier) {
-            $this->assertTrue($checker->timezone($identifier));
-            $this->assertFalse($checker->timezone(\str_rot13($identifier)));
+            Assert::true($checker->timezone($identifier));
+            Assert::false($checker->timezone(\str_rot13($identifier)));
         }
 
-        $this->assertFalse($checker->timezone('Any zone'));
+        Assert::false($checker->timezone('Any zone'));
     }
 
     /**
@@ -383,20 +385,17 @@ final class DatetimeTest extends TestCase
 
         $checker = new DatetimeChecker();
 
-        $mock = $this->getMockBuilder(ValidatorInterface::class)->disableOriginalConstructor()->getMock();
-        $mock->method('getValue')->with('threshold')->willReturn($threshold);
+        $mock = \Mockery::mock(ValidatorInterface::class);
+        $mock->allows('getValue')->withArgs(static fn(string $field): bool => $field === 'threshold')->andReturn($threshold);
 
         /** @var ValidatorInterface $mock */
-        $this->assertSame(
-            $expected,
-            $checker->check(
-                $mock,
-                'before',
-                'field',
-                $value,
-                ['threshold', $orEquals, $useMicroseconds],
-            ),
-        );
+        Assert::same($checker->check(
+            $mock,
+            'before',
+            'field',
+            $value,
+            ['threshold', $orEquals, $useMicroseconds],
+        ), $expected);
     }
 
     /**
@@ -410,20 +409,17 @@ final class DatetimeTest extends TestCase
 
         $checker = new DatetimeChecker();
 
-        $mock = $this->getMockBuilder(ValidatorInterface::class)->disableOriginalConstructor()->getMock();
-        $mock->method('getValue')->with('threshold')->willReturn($threshold);
+        $mock = \Mockery::mock(ValidatorInterface::class);
+        $mock->allows('getValue')->withArgs(static fn(string $field): bool => $field === 'threshold')->andReturn($threshold);
 
         /** @var ValidatorInterface $mock */
-        $this->assertSame(
-            $expected,
-            $checker->check(
-                $mock,
-                'after',
-                'field',
-                $value,
-                ['threshold', $orEquals, $useMicroseconds],
-            ),
-        );
+        Assert::same($checker->check(
+            $mock,
+            'after',
+            'field',
+            $value,
+            ['threshold', $orEquals, $useMicroseconds],
+        ), $expected);
     }
 
     /**

@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Unit\Checkers;
 
-use PHPUnit\Framework\TestCase;
 use Spiral\Validator\Checker\PasswordChecker;
+use Testo\Assert;
+use Testo\Data\DataProvider;
+use Testo\Lifecycle\BeforeTest;
+use Testo\Test;
 
 /**
  * @coversDefaultClass \Spiral\Validator\Checker\PasswordChecker
  */
-final class PasswordTest extends TestCase
+#[Test]
+final class PasswordTest
 {
     private PasswordChecker $checker;
 
@@ -218,38 +222,38 @@ final class PasswordTest extends TestCase
 
     /**
      * @covers ::uppercase
-     * @dataProvider uppercaseDataProvider
      */
+    #[DataProvider('uppercaseDataProvider')]
     public function testUppercase(string $password, int $count, bool $expected): void
     {
-        self::assertSame($expected, $this->checker->uppercase($password, $count));
+        Assert::same($this->checker->uppercase($password, $count), $expected);
     }
 
     /**
      * @covers ::lowercase
-     * @dataProvider lowercaseDataProvider
      */
+    #[DataProvider('lowercaseDataProvider')]
     public function testLowercase(string $password, int $count, bool $expected): void
     {
-        self::assertSame($expected, $this->checker->lowercase($password, $count));
+        Assert::same($this->checker->lowercase($password, $count), $expected);
     }
 
     /**
      * @covers ::number
-     * @dataProvider numberDataProvider
      */
+    #[DataProvider('numberDataProvider')]
     public function testNumber(string $password, int $count, bool $expected): void
     {
-        self::assertSame($expected, $this->checker->number($password, $count));
+        Assert::same($this->checker->number($password, $count), $expected);
     }
 
     /**
      * @covers ::special
-     * @dataProvider specialDataProvider
      */
+    #[DataProvider('specialDataProvider')]
     public function testSpecial(string $password, int $count, bool $expected): void
     {
-        self::assertSame($expected, $this->checker->special($password, $count));
+        Assert::same($this->checker->special($password, $count), $expected);
     }
 
     /**
@@ -257,8 +261,8 @@ final class PasswordTest extends TestCase
      */
     public function testUppercaseDefaultCount(): void
     {
-        self::assertTrue($this->checker->uppercase('Password'));
-        self::assertFalse($this->checker->uppercase('password'));
+        Assert::true($this->checker->uppercase('Password'));
+        Assert::false($this->checker->uppercase('password'));
     }
 
     /**
@@ -266,8 +270,8 @@ final class PasswordTest extends TestCase
      */
     public function testLowercaseDefaultCount(): void
     {
-        self::assertTrue($this->checker->lowercase('Password'));
-        self::assertFalse($this->checker->lowercase('PASSWORD'));
+        Assert::true($this->checker->lowercase('Password'));
+        Assert::false($this->checker->lowercase('PASSWORD'));
     }
 
     /**
@@ -275,8 +279,8 @@ final class PasswordTest extends TestCase
      */
     public function testNumberDefaultCount(): void
     {
-        self::assertTrue($this->checker->number('Password1'));
-        self::assertFalse($this->checker->number('Password'));
+        Assert::true($this->checker->number('Password1'));
+        Assert::false($this->checker->number('Password'));
     }
 
     /**
@@ -284,8 +288,8 @@ final class PasswordTest extends TestCase
      */
     public function testSpecialDefaultCount(): void
     {
-        self::assertTrue($this->checker->special('Password!'));
-        self::assertFalse($this->checker->special('Password'));
+        Assert::true($this->checker->special('Password!'));
+        Assert::false($this->checker->special('Password'));
     }
 
     public function testMessages(): void
@@ -297,7 +301,7 @@ final class PasswordTest extends TestCase
             'special' => '[[Password must contain at least {1} special character.]]',
         ];
 
-        self::assertSame($expectedMessages, PasswordChecker::MESSAGES);
+        Assert::same(PasswordChecker::MESSAGES, $expectedMessages);
     }
 
     /**
@@ -310,16 +314,16 @@ final class PasswordTest extends TestCase
     {
         $strongPassword = 'MyStr0ng!P@ssw0rd';
 
-        self::assertTrue($this->checker->uppercase($strongPassword));
-        self::assertTrue($this->checker->lowercase($strongPassword));
-        self::assertTrue($this->checker->number($strongPassword));
-        self::assertTrue($this->checker->special($strongPassword));
+        Assert::true($this->checker->uppercase($strongPassword));
+        Assert::true($this->checker->lowercase($strongPassword));
+        Assert::true($this->checker->number($strongPassword));
+        Assert::true($this->checker->special($strongPassword));
 
         // Test with higher counts
-        self::assertTrue($this->checker->uppercase($strongPassword, 2)); // M, S, P
-        self::assertTrue($this->checker->lowercase($strongPassword, 5)); // y, t, r, g, s, s, w, r, d
-        self::assertTrue($this->checker->number($strongPassword, 2)); // 0, 0
-        self::assertTrue($this->checker->special($strongPassword, 2)); // !, @
+        Assert::true($this->checker->uppercase($strongPassword, 2)); // M, S, P
+        Assert::true($this->checker->lowercase($strongPassword, 5)); // y, t, r, g, s, s, w, r, d
+        Assert::true($this->checker->number($strongPassword, 2)); // 0, 0
+        Assert::true($this->checker->special($strongPassword, 2)); // !, @
     }
 
     /**
@@ -332,13 +336,13 @@ final class PasswordTest extends TestCase
     {
         $weakPassword = 'password';
 
-        self::assertFalse($this->checker->uppercase($weakPassword));
-        self::assertTrue($this->checker->lowercase($weakPassword));
-        self::assertFalse($this->checker->number($weakPassword));
-        self::assertFalse($this->checker->special($weakPassword));
+        Assert::false($this->checker->uppercase($weakPassword));
+        Assert::true($this->checker->lowercase($weakPassword));
+        Assert::false($this->checker->number($weakPassword));
+        Assert::false($this->checker->special($weakPassword));
     }
 
-    #[\Override]
+    #[BeforeTest]
     protected function setUp(): void
     {
         $this->checker = new PasswordChecker();

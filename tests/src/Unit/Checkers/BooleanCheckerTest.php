@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Unit\Checkers;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use Spiral\Validator\Checker\BooleanChecker;
 use Spiral\Validator\Tests\Unit\BaseTestCase;
+use Testo\Assert;
+use Testo\Data\DataProvider;
+use Testo\Test;
 
+#[Test]
 final class BooleanCheckerTest extends BaseTestCase
 {
     public static function dataIsTrue(): iterable
@@ -42,13 +45,13 @@ final class BooleanCheckerTest extends BaseTestCase
     public function testIsAssoc(mixed $value, bool $expectedResult): void
     {
         $checker = new BooleanChecker();
-        self::assertSame($expectedResult, $checker->isTrue($value));
+        Assert::same($checker->isTrue($value), $expectedResult);
     }
 
     #[DataProvider('dataIsFalse')]
     public function testIsFalse(mixed $value, bool $expectedResult): void
     {
         $checker = new BooleanChecker();
-        self::assertSame($expectedResult, $checker->isFalse($value));
+        Assert::same($checker->isFalse($value), $expectedResult);
     }
 }

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Spiral\Validator\Tests\Functional\Bootloader;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use Spiral\Validation\ValidationInterface;
 use Spiral\Validation\ValidationProviderInterface;
 use Spiral\Validator\Bootloader\ValidatorBootloader;
@@ -12,6 +11,9 @@ use Spiral\Validator\Config\ValidatorConfig;
 use Spiral\Validator\FilterDefinition;
 use Spiral\Validator\Tests\Functional\BaseTestCase;
 use Spiral\Validator\Validation;
+use Testo\Assert;
+use Testo\Data\DataProvider;
+use Testo\Test;
 
 final class ValidatorBootloaderTest extends BaseTestCase
 {
@@ -41,32 +43,36 @@ final class ValidatorBootloaderTest extends BaseTestCase
         yield ['withoutAll'];
     }
 
+    #[Test]
     public function testBootloaderRegistered(): void
     {
         $this->assertBootloaderRegistered(ValidatorBootloader::class);
     }
 
+    #[Test]
     public function testValidationRegistered(): void
     {
         $provider = $this->getContainer()->get(ValidationProviderInterface::class);
 
-        $this->assertInstanceOf(Validation::class, $provider->getValidation(FilterDefinition::class));
+        Assert::instanceOf($provider->getValidation(FilterDefinition::class), Validation::class);
         $this->assertContainerBoundAsSingleton(ValidationInterface::class, Validation::class);
     }
 
     #[DataProvider('dataHasCheckerByDefault')]
+    #[Test]
     public function testHasCheckerByDefault(string $checkerName): void
     {
         $config = $this->getContainer()->get(ValidatorConfig::class);
 
-        $this->assertTrue($config->hasChecker($checkerName));
+        Assert::true($config->hasChecker($checkerName));
     }
 
     #[DataProvider('dataHasConditionByDefault')]
+    #[Test]
     public function testHasConditionByDefault(string $conditionName): void
     {
         $config = $this->getContainer()->get(ValidatorConfig::class);
 
-        $this->assertTrue($config->hasCondition($conditionName));
+        Assert::true($config->hasCondition($conditionName));
     }
 }

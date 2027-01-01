@@ -8,7 +8,10 @@ use Spiral\Validator\Checker\TypeChecker;
 use Spiral\Validator\Tests\Unit\Fixtures\Check;
 use Spiral\Validator\Tests\Unit\Fixtures\TestChecker;
 use Spiral\Validator\Tests\Unit\Fixtures\Value;
+use Testo\Assert;
+use Testo\Test;
 
+#[Test]
 final class CallableTest extends BaseTestCase
 {
     public const CONFIG = [
@@ -101,7 +104,7 @@ final class CallableTest extends BaseTestCase
             ],
         ]);
 
-        $this->assertSame('The condition `in_array` was not met.', $v->getErrors()['i']);
+        Assert::same($v->getErrors()['i'], 'The condition `in_array` was not met.');
     }
 
     public function testDefaultMessageStatic(): void
@@ -114,10 +117,7 @@ final class CallableTest extends BaseTestCase
             ],
         ]);
 
-        $this->assertSame(
-            'The condition `Spiral\Validator\Tests\Unit\Fixtures\Check::check` was not met.',
-            $v->getErrors()['i'],
-        );
+        Assert::same($v->getErrors()['i'], 'The condition `Spiral\Validator\Tests\Unit\Fixtures\Check::check` was not met.');
     }
 
     public function testDefaultMessageRuntime(): void
@@ -130,10 +130,7 @@ final class CallableTest extends BaseTestCase
             ],
         ]);
 
-        $this->assertSame(
-            'The condition `Spiral\Validator\Tests\Unit\CallableTest::check` was not met.',
-            $v->getErrors()['i'],
-        );
+        Assert::same($v->getErrors()['i'], 'The condition `Spiral\Validator\Tests\Unit\CallableTest::check` was not met.');
     }
 
     public function testDefaultMethodClosure(): void
@@ -146,7 +143,7 @@ final class CallableTest extends BaseTestCase
             },
         ]);
 
-        $this->assertSame('The condition `~user-defined~` was not met.', $v->getErrors()['i']);
+        Assert::same($v->getErrors()['i'], 'The condition `~user-defined~` was not met.');
     }
 
     public function testCustomMessage(): void
@@ -160,7 +157,7 @@ final class CallableTest extends BaseTestCase
             ],
         ]);
 
-        $this->assertSame('error', $v->getErrors()['i']);
+        Assert::same($v->getErrors()['i'], 'error');
     }
 
     public function testCheckerDefault(): void
@@ -170,7 +167,7 @@ final class CallableTest extends BaseTestCase
             ['i' => 'test:test'],
         );
 
-        $this->assertSame(['i' => 'The condition `test` was not met.'], $validator->getErrors());
+        Assert::same($validator->getErrors(), ['i' => 'The condition `test` was not met.']);
     }
 
     public function testCheckerByCallableClass(): void
@@ -189,7 +186,7 @@ final class CallableTest extends BaseTestCase
             ],
         );
 
-        $this->assertSame(['i' => 'ERROR'], $validator->getErrors());
+        Assert::same($validator->getErrors(), ['i' => 'ERROR']);
     }
 
     public function testCheckerByCallableObject(): void
@@ -204,6 +201,6 @@ final class CallableTest extends BaseTestCase
             ],
         );
 
-        $this->assertSame(['i' => 'ERROR'], $validator->getErrors());
+        Assert::same($validator->getErrors(), ['i' => 'ERROR']);
     }
 }
